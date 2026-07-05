@@ -12,7 +12,9 @@ A small, focused command-line tool to iterate Library of Congress (LoC) collecti
 - Skip unchanged files (to avoid re-downloading)
 - Configurable page size, start page, polite delay, and toggles to skip JSON or images
 
-## What's New (2026-01-11) ✨
+## What's New (2026-07-05) ✨
+
+- **Removed self-check retry subprocess**: When page fetching exhausts retries, the scraper now logs a warning and stops pagination cleanly instead of spawning a background self-check subprocess. (PR: https://github.com/paulseelman/LOC_Scraper/pull/21)
 
 - **Added debug files to .gitignore**: `run_debug.py` and `tmp_debug/` are now ignored by git. (PR: https://github.com/paulseelman/LOC_Scraper/pull/19)
 
