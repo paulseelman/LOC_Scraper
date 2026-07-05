@@ -83,8 +83,6 @@ Common options:
 - `--no-skip-existing` : Always overwrite / re-download existing files
 - `--log-level` : Logging level (DEBUG, INFO, WARNING, ERROR) (default: INFO)
 
-Note: Internally, when the scraper fails to fetch the next page after exhausting retries, it schedules a one-time background self-check run. This spawns a subprocess that re-invokes the script with an internal (hidden) `--self-check-run` flag; the child run will not spawn further self-checks. You do not normally need to pass `--self-check-run` manually.
-
 Example: download only metadata (no images) with faster pages
 
 ```bash
@@ -133,7 +131,7 @@ Include these files when adding or updating unit tests so other contributors and
 
 - Use `--polite-delay` to avoid overloading the LoC servers (the default is 5s).
 - The tool preserves existing query parameters on `--base-url` and merges required parameters (fo=json, c, sp).
-- **Self-check on exhausted retries:** when a fetch for the *next* page fails after exhausting retries (default 4), the scraper will schedule a one-time self-check run: it finishes current work and spawns a background subprocess that re-invokes the script with a hidden `--self-check-run` flag. The child run will not spawn further self-checks, preventing recursion. This helps verify whether intermittent network issues prevented page retrieval.
+- **Retry exhaustion:** when a fetch for the *next* page fails after exhausting retries (default 4), the scraper logs a warning and stops pagination cleanly, preserving all items processed so far.
 - **Collection short-name convenience:** you can now pass `--collection <name>` (e.g. `bain`, `brady-handy`) and the `--base-url` and `--output-dir` will be derived from it when those flags are not explicitly provided. Example: `--collection bain` results in base URL `https://www.loc.gov/collections/bain/` and output directory `bain`.
 - The built-in image detection is heuristic; if images are nested under uncommon keys you may need to adjust the code.
 - After each item's image set is saved (when at least one image was downloaded for that item), the scraper prints a concise info line showing the **cumulative number of image sets** downloaded and the **cumulative bytes** downloaded in the current run.
